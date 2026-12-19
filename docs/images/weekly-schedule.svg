@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430">
+<rect width="1200" height="430" rx="24" fill="#1d2433"/>
+<text x="40" y="52" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#fff">Weekly schedule</text><text x="222" y="52" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" fill="#8a94a8">· Programma settimanale · sensor.netatmo_schedules</text>
+<line x1="120" y1="78" x2="120" y2="368" stroke="#2c3548" stroke-width="1"/><text x="120" y="388" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#8a94a8">00:00</text>
+<line x1="250" y1="78" x2="250" y2="368" stroke="#2c3548" stroke-width="1"/><text x="250" y="388" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#8a94a8">03:00</text>
+<line x1="380" y1="78" x2="380" y2="368" stroke="#2c3548" stroke-width="1"/><text x="380" y="388" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#8a94a8">06:00</text>
+<line x1="510" y1="78" x2="510" y2="368" stroke="#2c3548" stroke-width="1"/><text x="510" y="388" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#8a94a8">09:00</text>
+<line x1="640" y1="78" x2="640" y2="368" stroke="#2c3548" stroke-width="1"/><text x="640" y="388" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#8a94a8">12:00</text>
+<line x1="770" y1="78" x2="770" y2="368" stroke="#2c3548" stroke-width="1"/><text x="770" y="388" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#8a94a8">15:00</text>
+<line x1="900" y1="78" x2="900" y2="368" stroke="#2c3548" stroke-width="1"/><text x="900" y="388" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#8a94a8">18:00</text>
+<line x1="1030" y1="78" x2="1030" y2="368" stroke="#2c3548" stroke-width="1"/><text x="1030" y="388" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#8a94a8">21:00</text>
+<line x1="1160" y1="78" x2="1160" y2="368" stroke="#2c3548" stroke-width="1"/><text x="1160" y="388" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#8a94a8">24:00</text>
+<text x="40" y="107" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#cdd5e3">Mon</text>
+<rect x="121.0" y="86" width="236.3" height="28" rx="6" fill="#3f6fd8"/>
+<rect x="359.3" y="86" width="84.7" height="28" rx="6" fill="#ff6a3c"/>
+<rect x="446.0" y="86" width="409.7" height="28" rx="6" fill="#ffd25e"/>
+<rect x="857.7" y="86" width="193.0" height="28" rx="6" fill="#ff6a3c"/>
+<rect x="1052.7" y="86" width="106.3" height="28" rx="6" fill="#3f6fd8"/>
+<text x="40" y="147" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#cdd5e3">Tue</text>
+<rect x="121.0" y="126" width="236.3" height="28" rx="6" fill="#3f6fd8"/>
+<rect x="359.3" y="126" width="84.7" height="28" rx="6" fill="#ff6a3c"/>
+<rect x="446.0" y="126" width="409.7" height="28" rx="6" fill="#ffd25e"/>
+<rect x="857.7" y="126" width="193.0" height="28" rx="6" fill="#ff6a3c"/>
+<rect x="1052.7" y="126" width="106.3" height="28" rx="6" fill="#3f6fd8"/>
+<text x="40" y="187" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#cdd5e3">Wed</text>
+<rect x="121.0" y="166" width="236.3" height="28" rx="6" fill="#3f6fd8"/>
+<rect x="359.3" y="166" width="84.7" height="28" rx="6" fill="#ff6a3c"/>
+<rect x="446.0" y="166" width="409.7" height="28" rx="6" fill="#ffd25e"/>
+<rect x="857.7" y="166" width="193.0" height="28" rx="6" fill="#ff6a3c"/>
+<rect x="1052.7" y="166" width="106.3" height="28" rx="6" fill="#3f6fd8"/>
+<text x="40" y="227" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#cdd5e3">Thu</text>
+<rect x="121.0" y="206" width="236.3" height="28" rx="6" fill="#3f6fd8"/>
+<rect x="359.3" y="206" width="84.7" height="28" rx="6" fill="#ff6a3c"/>
+<rect x="446.0" y="206" width="409.7" height="28" rx="6" fill="#ffd25e"/>
+<rect x="857.7" y="206" width="193.0" height="28" rx="6" fill="#ff6a3c"/>
+<rect x="1052.7" y="206" width="106.3" height="28" rx="6" fill="#3f6fd8"/>
+<text x="40" y="267" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#cdd5e3">Fri</text>
+<rect x="121.0" y="246" width="236.3" height="28" rx="6" fill="#3f6fd8"/>
+<rect x="359.3" y="246" width="84.7" height="28" rx="6" fill="#ff6a3c"/>
+<rect x="446.0" y="246" width="409.7" height="28" rx="6" fill="#ffd25e"/>
+<rect x="857.7" y="246" width="193.0" height="28" rx="6" fill="#ff6a3c"/>
+<rect x="1052.7" y="246" width="106.3" height="28" rx="6" fill="#3f6fd8"/>
+<text x="40" y="307" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#7ad3ff">Sat</text>
+<rect x="121.0" y="286" width="344.7" height="28" rx="6" fill="#3f6fd8"/>
+<rect x="467.7" y="286" width="626.3" height="28" rx="6" fill="#ff6a3c"/>
+<rect x="1096.0" y="286" width="63.0" height="28" rx="6" fill="#3f6fd8"/>
+<text x="40" y="347" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#7ad3ff">Sun</text>
+<rect x="121.0" y="326" width="344.7" height="28" rx="6" fill="#3f6fd8"/>
+<rect x="467.7" y="326" width="583.0" height="28" rx="6" fill="#ff6a3c"/>
+<rect x="1052.7" y="326" width="106.3" height="28" rx="6" fill="#3f6fd8"/>
+<rect x="740" y="36" width="16" height="16" rx="4" fill="#ff6a3c"/><text x="762" y="50" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#cdd5e3">Comfort</text>
+<rect x="860" y="36" width="16" height="16" rx="4" fill="#ffd25e"/><text x="882" y="50" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#cdd5e3">Eco</text>
+<rect x="980" y="36" width="16" height="16" rx="4" fill="#3f6fd8"/><text x="1002" y="50" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#cdd5e3">Night · Notte</text>
+<text x="40" y="416" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#8a94a8">Example from examples/scripts.yaml: weekdays 05:30 · 07:30 · 17:00 · 21:30, weekend 08:00 → 22:30 / 21:30. Edited from Home Assistant, synced with the Netatmo app.</text>
+</svg>

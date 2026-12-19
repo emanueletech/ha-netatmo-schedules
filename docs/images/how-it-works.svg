@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+<defs><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity=".15"/></filter>
+<linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fa9f5" stop-opacity=".35"/><stop offset="1" stop-color="#3fa9f5" stop-opacity="0"/></linearGradient>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a94a8"/></marker></defs>
+<rect width="1200" height="400" rx="24" fill="#1d2433"/>
+<g filter="url(#sh)"><rect x="30" y="60" width="340" height="300" rx="18" fill="#252e41"/></g>
+<circle cx="60" cy="30" r="15" fill="#ff6a3c"/><text x="60" y="36" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="800" fill="#fff">1</text>
+<text x="84" y="37" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#fff">Forecast<tspan dx="8" font-size="15" font-weight="400" fill="#8a94a8">· Previsioni</tspan></text>
+<path d="M60.0,240 L60,134 L116,156 L172,173 L228,182 L284,185 L340,178 L340.0,240 Z" fill="url(#g1)"/>
+<polyline fill="none" stroke="#3fa9f5" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" points="60,134 116,156 172,173 228,182 284,185 340,178"/>
+<circle cx="60" cy="134" r="5" fill="#fff"/><text x="60" y="122" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" fill="#cdd5e3">6.5°</text>
+<text x="60" y="262" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#8a94a8">+1h</text>
+<circle cx="116" cy="156" r="5" fill="#fff"/><text x="116" y="144" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" fill="#cdd5e3">5.2°</text>
+<text x="116" y="262" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#8a94a8">+2h</text>
+<circle cx="172" cy="173" r="5" fill="#fff"/><text x="172" y="161" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" fill="#cdd5e3">4.1°</text>
+<text x="172" y="262" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#8a94a8">+3h</text>
+<circle cx="228" cy="182" r="5" fill="#fff"/><text x="228" y="170" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" fill="#cdd5e3">3.6°</text>
+<text x="228" y="262" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#8a94a8">+4h</text>
+<circle cx="284" cy="185" r="5" fill="#fff"/><text x="284" y="173" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" fill="#cdd5e3">3.4°</text>
+<text x="284" y="262" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#8a94a8">+5h</text>
+<circle cx="340" cy="178" r="5" fill="#fff"/><text x="340" y="166" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" fill="#cdd5e3">3.8°</text>
+<text x="340" y="262" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#8a94a8">+6h</text>
+<text x="60" y="310" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#8a94a8">Average · Media</text><text x="60" y="340" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28" font-weight="800" fill="#fff">4.4°</text>
+<text x="200" y="310" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#8a94a8">Wind · Vento</text><text x="200" y="340" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28" font-weight="800" fill="#fff">28 <tspan font-size="16" font-weight="600" fill="#8a94a8">km/h</tspan></text>
+<line x1="378" y1="210" x2="418" y2="210" stroke="#8a94a8" stroke-width="3" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="425" y="60" width="340" height="300" rx="18" fill="#252e41"/></g>
+<circle cx="455" cy="30" r="15" fill="#ff6a3c"/><text x="455" y="36" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="800" fill="#fff">2</text>
+<text x="479" y="37" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#fff">Correction<tspan dx="8" font-size="15" font-weight="400" fill="#8a94a8">· Correzione</tspan></text>
+<text x="465" y="113" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" fill="#cdd5e3">&lt; 3°</text><text x="725" y="113" text-anchor="end" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#ff5a3c">+1°</text>
+<rect x="445" y="127" width="300" height="32" rx="8" fill="#ff8a3d" fill-opacity=".18" stroke="#ff8a3d" stroke-opacity=".6"/>
+<text x="465" y="149" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" fill="#cdd5e3">&lt; 7°</text><text x="725" y="149" text-anchor="end" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#ff8a3d">+0.5°</text>
+<text x="465" y="185" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" fill="#cdd5e3">7–16°</text><text x="725" y="185" text-anchor="end" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#8a94a8">0°</text>
+<text x="465" y="221" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" fill="#cdd5e3">≥ 16°</text><text x="725" y="221" text-anchor="end" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#7ad3ff">−0.5°</text>
+<text x="465" y="257" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" fill="#cdd5e3">≥ 19°</text><text x="725" y="257" text-anchor="end" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#3fa9f5">−1°</text>
+<text x="465" y="300" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" fill="#cdd5e3">💨 Wind ≥ 25</text><text x="725" y="300" text-anchor="end" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#ff8a3d">+0.5°</text>
+<line x1="455" y1="316" x2="735" y2="316" stroke="#3a445a" stroke-width="2"/>
+<text x="465" y="344" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#fff">Total · Totale</text><text x="725" y="344" text-anchor="end" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#ff6a3c">+1.0°</text>
+<line x1="773" y1="210" x2="813" y2="210" stroke="#8a94a8" stroke-width="3" marker-end="url(#ar)"/>
+<g filter="url(#sh)"><rect x="820" y="60" width="350" height="300" rx="18" fill="#252e41"/></g>
+<circle cx="850" cy="30" r="15" fill="#ff6a3c"/><text x="850" y="36" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="800" fill="#fff">3</text>
+<text x="874" y="37" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#fff">Netatmo<tspan dx="8" font-size="15" font-weight="400" fill="#8a94a8">· Comfort</tspan></text>
+<text x="845" y="120" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" fill="#cdd5e3">Living room</text>
+<text x="1040" y="120" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" fill="#8a94a8" text-decoration="line-through">21°</text>
+<text x="1070" y="120" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#8a94a8">→</text>
+<rect x="1092" y="100" width="58" height="28" rx="14" fill="#ff6a3c"/><text x="1121" y="120" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#fff">22°</text>
+<text x="845" y="172" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" fill="#cdd5e3">Bedroom</text>
+<text x="1040" y="172" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" fill="#8a94a8" text-decoration="line-through">20°</text>
+<text x="1070" y="172" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#8a94a8">→</text>
+<rect x="1092" y="152" width="58" height="28" rx="14" fill="#ff6a3c"/><text x="1121" y="172" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#fff">21°</text>
+<text x="845" y="224" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" fill="#cdd5e3">Kids room</text>
+<text x="1040" y="224" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" fill="#8a94a8" text-decoration="line-through">20°</text>
+<text x="1070" y="224" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#8a94a8">→</text>
+<rect x="1092" y="204" width="58" height="28" rx="14" fill="#ff6a3c"/><text x="1121" y="224" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#fff">21°</text>
+<text x="845" y="276" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" fill="#cdd5e3">Bathroom</text>
+<text x="1040" y="276" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" fill="#8a94a8" text-decoration="line-through">22°</text>
+<text x="1070" y="276" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#8a94a8">→</text>
+<rect x="1092" y="256" width="58" height="28" rx="14" fill="#ff6a3c"/><text x="1121" y="276" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="800" fill="#fff">23°</text>
+<text x="845" y="318" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" fill="#8a94a8">Old correction removed first:</text>
+<text x="845" y="340" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" fill="#8a94a8">your manual edits are kept ✔</text>
+</svg>

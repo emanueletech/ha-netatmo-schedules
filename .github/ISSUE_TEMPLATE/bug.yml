@@ -1,0 +1,42 @@
+name: 🐞 Problema / Bug
+description: Qualcosa non funziona / Something doesn't work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Togli ID della casa, nomi delle stanze, coordinate e token. / Remove home IDs, room names, coordinates and tokens."
+  - type: textarea
+    id: what
+    attributes:
+      label: Cosa succede / What happens
+      description: Cosa ti aspettavi e cosa è successo invece / What you expected and what happened instead
+    validations:
+      required: true
+  - type: input
+    id: ha
+    attributes:
+      label: Versione Home Assistant / Home Assistant version
+      placeholder: "2026.12.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Parte / Part
+      options:
+        - Integrazione / Integration
+        - "Blueprint: Comfort follows the weather"
+        - "Blueprint: Away when nobody is home"
+        - "Blueprint: Back to schedule on the way home"
+    validations:
+      required: true
+  - type: input
+    id: hw
+    attributes:
+      label: Dispositivi Netatmo / Netatmo hardware
+      placeholder: "Smart Radiator Valves + Smart Thermostat"
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      render: text

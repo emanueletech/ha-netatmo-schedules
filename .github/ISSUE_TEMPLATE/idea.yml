@@ -1,0 +1,16 @@
+name: 💡 Idea / Feature request
+description: Una proposta o soglie meteo per il tuo clima / A suggestion or weather thresholds for your climate
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: Cosa vorresti e perché / What you'd like and why
+    validations:
+      required: true
+  - type: textarea
+    id: climate
+    attributes:
+      label: Clima e soglie (facoltativo) / Climate and thresholds (optional)
+      placeholder: "Clima mediterraneo, appartamento, <4° +1, <8° +0.5 ..."
