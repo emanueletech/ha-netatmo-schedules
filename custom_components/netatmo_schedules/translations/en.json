@@ -8,11 +8,26 @@
       "name": "Save schedule",
       "description": "Write a weekly heating schedule (timetable and zone temperatures) to the Netatmo cloud. A JSON backup of all schedules is written first.",
       "fields": {
-        "schedule_id": {"name": "Schedule ID", "description": "ID of the schedule to overwrite (see the schedules attribute of sensor.netatmo_schedules)."},
-        "timetable": {"name": "Timetable", "description": "List of {m_offset, zone_id}. m_offset is minutes since Monday 00:00 (0-10079) and the first entry must be 0."},
-        "zones": {"name": "Zones", "description": "List of zones with id, name, type and rooms [{id, therm_setpoint_temperature}]."},
-        "hg_temp": {"name": "Frost guard temperature", "description": "Optional. Keeps the current value if omitted."},
-        "away_temp": {"name": "Away temperature", "description": "Optional. Keeps the current value if omitted."}
+        "schedule_id": {
+          "name": "Schedule ID",
+          "description": "ID of the schedule to overwrite (see the schedules attribute of sensor.netatmo_schedules)."
+        },
+        "timetable": {
+          "name": "Timetable",
+          "description": "List of time slots, each with m_offset and zone_id. m_offset is minutes since Monday 00:00 (0-10079) and the first slot must start at 0."
+        },
+        "zones": {
+          "name": "Zones",
+          "description": "List of zones, each with id, name, type and rooms (room id and therm_setpoint_temperature)."
+        },
+        "hg_temp": {
+          "name": "Frost guard temperature",
+          "description": "Optional. Keeps the current value if omitted."
+        },
+        "away_temp": {
+          "name": "Away temperature",
+          "description": "Optional. Keeps the current value if omitted."
+        }
       }
     }
   }
