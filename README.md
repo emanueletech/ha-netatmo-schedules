@@ -10,7 +10,7 @@
 [![Validate](https://img.shields.io/github/actions/workflow/status/emanueletech/ha-netatmo-schedules/validate.yml?branch=main&label=hassfest&logo=githubactions&logoColor=white)](https://github.com/emanueletech/ha-netatmo-schedules/actions/workflows/validate.yml)
 [![Lingue](https://img.shields.io/badge/lingue%20%2F%20languages-IT%20·%20EN-9b7bff)](#)
 [![Licenza MIT](https://img.shields.io/badge/licenza%20%2F%20license-MIT-43d17a)](LICENSE)
-[![Stelle](https://img.shields.io/github/stars/emanueletech/ha-netatmo-schedules?label=stelle%20%2F%20stars&color=ffb347)](https://github.com/emanueletech/ha-netatmo-schedules/stargazers)
+[![Stelle](https://img.shields.io/github/stars/emanueletech/ha-netatmo-schedules?label=stelle%20%2F%20stars&color=ffb347&style=flat)](https://github.com/emanueletech/ha-netatmo-schedules/stargazers)
 
 [![Apri in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=emanueletech&repository=ha-netatmo-schedules&category=integration)
 
