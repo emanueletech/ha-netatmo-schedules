@@ -7,7 +7,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-custom-41BDF5?logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz/docs/faq/custom_repositories/)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.1%2B-18BCF2?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
-[![Validate](https://github.com/emanueletech/ha-netatmo-schedules/actions/workflows/validate.yml/badge.svg)](https://github.com/emanueletech/ha-netatmo-schedules/actions/workflows/validate.yml)
+[![Validate](https://img.shields.io/github/actions/workflow/status/emanueletech/ha-netatmo-schedules/validate.yml?branch=main&label=hassfest&logo=githubactions&logoColor=white)](https://github.com/emanueletech/ha-netatmo-schedules/actions/workflows/validate.yml)
 [![Lingue](https://img.shields.io/badge/lingue%20%2F%20languages-IT%20·%20EN-9b7bff)](#)
 [![Licenza MIT](https://img.shields.io/badge/licenza%20%2F%20license-MIT-43d17a)](LICENSE)
 [![Stelle](https://img.shields.io/github/stars/emanueletech/ha-netatmo-schedules?label=stelle%20%2F%20stars&color=ffb347)](https://github.com/emanueletech/ha-netatmo-schedules/stargazers)
