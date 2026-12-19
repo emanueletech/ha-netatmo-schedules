@@ -1,0 +1,84 @@
+blueprint:
+  name: Netatmo – Away mode when nobody is home
+  description: >-
+    Puts the whole Netatmo home in **Away** mode when the house has been empty
+    for a while. Only acts when the heating is following its weekly schedule
+    (never overrides Frost guard or a manual Away), only inside a time window,
+    and never while an optional "guests" toggle is on.
+
+
+    Pair it with the "Back to schedule when someone is on the way home"
+    blueprint. Works with the official Netatmo integration only (no custom
+    integration needed).
+  domain: automation
+  source_url: https://github.com/emanueletech/ha-netatmo-schedules/blob/main/blueprints/automation/netatmo_schedules/away_when_home_empty.yaml
+  input:
+    climate_entity:
+      name: Netatmo climate entity
+      description: Any room of the Netatmo home. The preset applies to the whole home.
+      selector:
+        entity:
+          domain: climate
+          integration: netatmo
+    occupancy_entity:
+      name: Occupancy entity
+      description: >-
+        zone.home (number of people at home), a person/group/device_tracker,
+        or a binary_sensor that is "on" when someone is home.
+      default: zone.home
+      selector:
+        entity:
+          domain: [zone, person, group, device_tracker, binary_sensor]
+    empty_for:
+      name: Empty for
+      default: {hours: 2, minutes: 0, seconds: 0}
+      selector:
+        duration:
+    after:
+      name: Only after
+      default: "06:00:00"
+      selector:
+        time:
+    before:
+      name: Only before
+      default: "23:00:00"
+      selector:
+        time:
+    guests_toggle:
+      name: Guests toggle (optional)
+      description: When this input_boolean is on, the home never counts as empty.
+      default: ""
+      selector:
+        entity:
+          domain: input_boolean
+
+mode: single
+
+trigger_variables:
+  occupancy_entity: !input occupancy_entity
+
+triggers:
+  - trigger: template
+    value_template: >-
+      {{ states(occupancy_entity) in ['0', 'off', 'not_home', 'away'] }}
+    for: !input empty_for
+
+variables:
+  climate_entity: !input climate_entity
+  guests_toggle: !input guests_toggle
+
+conditions:
+  - condition: template
+    value_template: "{{ guests_toggle in ['', none] or is_state(guests_toggle, 'off') }}"
+  - condition: time
+    after: !input after
+    before: !input before
+  - condition: template
+    value_template: "{{ is_state_attr(climate_entity, 'preset_mode', 'schedule') }}"
+
+actions:
+  - action: climate.set_preset_mode
+    target:
+      entity_id: !input climate_entity
+    data:
+      preset_mode: away

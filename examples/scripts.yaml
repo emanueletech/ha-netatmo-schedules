@@ -1,0 +1,85 @@
+# Example scripts built on netatmo_schedules.save.
+# Replace "Default" with the name of your schedule as shown in the Netatmo app.
+
+# Raise or lower every Comfort setpoint of a schedule by a delta.
+heating_shift_comfort:
+  alias: Heating – shift Comfort temperature
+  fields:
+    schedule_name:
+      default: Default
+      selector:
+        text:
+    delta:
+      default: 0.5
+      selector:
+        number: {min: -3, max: 3, step: 0.5, unit_of_measurement: "°C"}
+  sequence:
+    - variables:
+        schedule: >-
+          {{ state_attr('sensor.netatmo_schedules', 'schedules')
+             | selectattr('name', 'eq', schedule_name) | first }}
+        zones: >-
+          {% set ns = namespace(z=[]) %}
+          {% for z in schedule.zones %}
+            {% if z.type == 0 %}
+              {% set rr = namespace(r=[]) %}
+              {% for r in z.rooms %}
+                {% set rr.r = rr.r + [{'id': r.id, 'therm_setpoint_temperature': r.therm_setpoint_temperature + delta | float}] %}
+              {% endfor %}
+              {% set ns.z = ns.z + [{'id': z.id, 'name': z.name, 'type': z.type, 'rooms': rr.r}] %}
+            {% else %}
+              {% set ns.z = ns.z + [z] %}
+            {% endif %}
+          {% endfor %}
+          {{ ns.z }}
+    - action: netatmo_schedules.save
+      data:
+        schedule_id: "{{ schedule.id }}"
+        timetable: "{{ schedule.timetable }}"
+        zones: "{{ zones }}"
+      response_variable: result
+    - action: persistent_notification.create
+      data:
+        title: Netatmo schedule saved
+        message: "Backup: {{ result.backup }}"
+
+# Write a full weekly timetable: Mon-Fri 05:30 Comfort / 07:30 Eco / 17:00 Comfort / 21:30 Night,
+# weekend 08:00 Comfort / 22:30 Night (Saturday) and 21:30 (Sunday).
+# m_offset = minutes since Monday 00:00. Zone ids below are the usual Netatmo ones
+# (0 Comfort, 1 Night, 4 Eco): check yours in the schedules attribute first.
+heating_weekday_weekend_timetable:
+  alias: Heating – weekdays vs weekend timetable
+  fields:
+    schedule_name:
+      default: Default
+      selector:
+        text:
+  sequence:
+    - variables:
+        schedule: >-
+          {{ state_attr('sensor.netatmo_schedules', 'schedules')
+             | selectattr('name', 'eq', schedule_name) | first }}
+        comfort: 0
+        night: 1
+        eco: 4
+        timetable: >-
+          {% set ns = namespace(t=[{'m_offset': 0, 'zone_id': night}]) %}
+          {% for d in range(5) %}
+            {% set b = d * 1440 %}
+            {% set ns.t = ns.t + [
+                 {'m_offset': b + 330,  'zone_id': comfort},
+                 {'m_offset': b + 450,  'zone_id': eco},
+                 {'m_offset': b + 1020, 'zone_id': comfort},
+                 {'m_offset': b + 1290, 'zone_id': night}] %}
+          {% endfor %}
+          {% set ns.t = ns.t + [
+               {'m_offset': 5 * 1440 + 480,  'zone_id': comfort},
+               {'m_offset': 5 * 1440 + 1350, 'zone_id': night},
+               {'m_offset': 6 * 1440 + 480,  'zone_id': comfort},
+               {'m_offset': 6 * 1440 + 1290, 'zone_id': night}] %}
+          {{ ns.t }}
+    - action: netatmo_schedules.save
+      data:
+        schedule_id: "{{ schedule.id }}"
+        timetable: "{{ timetable }}"
+        zones: "{{ schedule.zones }}"

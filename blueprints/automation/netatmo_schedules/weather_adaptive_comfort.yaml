@@ -1,0 +1,245 @@
+blueprint:
+  name: Netatmo – Comfort temperature follows the weather forecast
+  description: >-
+    A few times a day, averages the hourly forecast for the next hours and
+    shifts the **Comfort** temperature of one Netatmo weekly schedule up when it
+    is cold or windy outside and down when it is mild.
+
+
+    The previous correction is removed before the new one is applied, so manual
+    edits made in the Netatmo app are kept. The schedule is only written when the
+    correction actually changes.
+
+
+    Requires the **netatmo_schedules** custom integration and an
+    `input_number` helper (min -3, max 3, step 0.5, initial 0) that stores the
+    correction currently applied.
+  domain: automation
+  source_url: https://github.com/emanueletech/ha-netatmo-schedules/blob/main/blueprints/automation/netatmo_schedules/weather_adaptive_comfort.yaml
+  input:
+    weather_entity:
+      name: Weather entity
+      description: Must provide an hourly forecast (e.g. Met.no).
+      selector:
+        entity:
+          domain: weather
+    schedule_name:
+      name: Netatmo schedule name
+      description: Exact name of the weekly schedule as shown in the Netatmo app.
+      default: Default
+      selector:
+        text:
+    correction_helper:
+      name: Correction helper
+      description: input_number that stores the correction currently applied.
+      selector:
+        entity:
+          domain: input_number
+    zone_types:
+      name: Zone types to adjust
+      description: >-
+        Netatmo zone types: 0 = Comfort, 1 = Night, 5 = Eco, 8 = Comfort+.
+        Default adjusts Comfort only.
+      default: [0]
+      selector:
+        select:
+          multiple: true
+          options:
+            - {label: Comfort, value: "0"}
+            - {label: Night, value: "1"}
+            - {label: Eco, value: "5"}
+            - {label: Comfort+, value: "8"}
+    time_1:
+      name: First check
+      description: Shortly before the first Comfort period of the day.
+      default: "04:45:00"
+      selector:
+        time:
+    time_2:
+      name: Second check
+      default: "11:00:00"
+      selector:
+        time:
+    time_3:
+      name: Third check
+      description: Shortly before the evening Comfort period.
+      default: "16:15:00"
+      selector:
+        time:
+    hours_ahead:
+      name: Forecast hours to average
+      default: 6
+      selector:
+        number: {min: 1, max: 24, step: 1, unit_of_measurement: h}
+    very_cold:
+      name: Very cold below
+      description: Average outdoor temperature below which Comfort is raised by the "very cold" step.
+      default: 3
+      selector:
+        number: {min: -20, max: 20, step: 0.5, unit_of_measurement: "°C"}
+    very_cold_step:
+      name: Very cold step
+      default: 1
+      selector:
+        number: {min: 0, max: 3, step: 0.5, unit_of_measurement: "°C"}
+    cold:
+      name: Cold below
+      default: 7
+      selector:
+        number: {min: -20, max: 25, step: 0.5, unit_of_measurement: "°C"}
+    cold_step:
+      name: Cold step
+      default: 0.5
+      selector:
+        number: {min: 0, max: 3, step: 0.5, unit_of_measurement: "°C"}
+    mild:
+      name: Mild from
+      description: Average outdoor temperature from which Comfort is lowered by the "mild" step.
+      default: 16
+      selector:
+        number: {min: 0, max: 30, step: 0.5, unit_of_measurement: "°C"}
+    mild_step:
+      name: Mild step
+      default: 0.5
+      selector:
+        number: {min: 0, max: 3, step: 0.5, unit_of_measurement: "°C"}
+    warm:
+      name: Warm from
+      default: 19
+      selector:
+        number: {min: 0, max: 35, step: 0.5, unit_of_measurement: "°C"}
+    warm_step:
+      name: Warm step
+      default: 1
+      selector:
+        number: {min: 0, max: 3, step: 0.5, unit_of_measurement: "°C"}
+    wind:
+      name: Windy from
+      description: Average wind speed (in the weather entity's unit) that adds the wind step.
+      default: 25
+      selector:
+        number: {min: 0, max: 150, step: 1}
+    wind_step:
+      name: Wind step
+      default: 0.5
+      selector:
+        number: {min: 0, max: 3, step: 0.5, unit_of_measurement: "°C"}
+    max_correction:
+      name: Maximum total correction
+      default: 1
+      selector:
+        number: {min: 0, max: 3, step: 0.5, unit_of_measurement: "°C"}
+    min_setpoint:
+      name: Lowest allowed setpoint
+      default: 15
+      selector:
+        number: {min: 7, max: 30, step: 0.5, unit_of_measurement: "°C"}
+    max_setpoint:
+      name: Highest allowed setpoint
+      default: 25
+      selector:
+        number: {min: 7, max: 30, step: 0.5, unit_of_measurement: "°C"}
+
+mode: single
+
+triggers:
+  - trigger: time
+    at: !input time_1
+  - trigger: time
+    at: !input time_2
+  - trigger: time
+    at: !input time_3
+
+variables:
+  weather_entity: !input weather_entity
+  schedule_name: !input schedule_name
+  correction_helper: !input correction_helper
+  zone_types_in: !input zone_types
+  zone_types: "{{ zone_types_in | map('int') | list }}"
+  hours_ahead: !input hours_ahead
+  very_cold: !input very_cold
+  very_cold_step: !input very_cold_step
+  cold: !input cold
+  cold_step: !input cold_step
+  mild: !input mild
+  mild_step: !input mild_step
+  warm: !input warm
+  warm_step: !input warm_step
+  wind: !input wind
+  wind_step: !input wind_step
+  max_correction: !input max_correction
+  min_setpoint: !input min_setpoint
+  max_setpoint: !input max_setpoint
+
+conditions:
+  - condition: template
+    value_template: >-
+      {{ (state_attr('sensor.netatmo_schedules', 'schedules') or [])
+         | selectattr('name', 'eq', schedule_name) | list | count > 0
+         and states(correction_helper) not in ['unknown', 'unavailable'] }}
+
+actions:
+  - action: weather.get_forecasts
+    target:
+      entity_id: !input weather_entity
+    data:
+      type: hourly
+    response_variable: forecast
+  - variables:
+      hours: "{{ forecast[weather_entity].forecast[: hours_ahead | int] }}"
+      avg_temp: >-
+        {{ (hours | map(attribute='temperature') | list | average) | round(1)
+           if hours | count > 0 else none }}
+      avg_wind: >-
+        {{ (hours | selectattr('wind_speed', 'defined') | map(attribute='wind_speed') | list | average) | round(0)
+           if hours | selectattr('wind_speed', 'defined') | list | count > 0 else 0 }}
+      new_correction: >-
+        {% if avg_temp is none %}{{ none }}{% else %}
+        {% set t = avg_temp | float %}
+        {% set c = very_cold_step if t < very_cold
+              else cold_step if t < cold
+              else 0 if t < mild
+              else -mild_step if t < warm
+              else -warm_step %}
+        {% if avg_wind | float(0) >= wind %}{% set c = c + wind_step %}{% endif %}
+        {{ [[c, max_correction] | min, -max_correction] | max }}{% endif %}
+      old_correction: "{{ states(correction_helper) | float(0) }}"
+      schedule: >-
+        {{ state_attr('sensor.netatmo_schedules', 'schedules')
+           | selectattr('name', 'eq', schedule_name) | first }}
+  - condition: template
+    value_template: "{{ new_correction is not none and (new_correction | float) != (old_correction | float) }}"
+  - variables:
+      zones: >-
+        {% set ns = namespace(z=[]) %}
+        {% for z in schedule.zones %}
+          {% if z.type in zone_types %}
+            {% set rr = namespace(r=[]) %}
+            {% for r in z.rooms %}
+              {% set v = ((r.therm_setpoint_temperature - old_correction + new_correction) * 2) | round(0) / 2 %}
+              {% set rr.r = rr.r + [{'id': r.id, 'therm_setpoint_temperature': [[v, min_setpoint] | max, max_setpoint] | min}] %}
+            {% endfor %}
+            {% set ns.z = ns.z + [{'id': z.id, 'name': z.name, 'type': z.type, 'rooms': rr.r}] %}
+          {% else %}
+            {% set ns.z = ns.z + [z] %}
+          {% endif %}
+        {% endfor %}
+        {{ ns.z }}
+  - action: netatmo_schedules.save
+    data:
+      schedule_id: "{{ schedule.id }}"
+      timetable: "{{ schedule.timetable }}"
+      zones: "{{ zones }}"
+  - action: input_number.set_value
+    target:
+      entity_id: !input correction_helper
+    data:
+      value: "{{ new_correction }}"
+  - action: logbook.log
+    data:
+      name: Heating
+      message: >-
+        Comfort corrected by {{ new_correction }}° (was {{ old_correction }}°):
+        outdoor average {{ avg_temp }}° over the next {{ hours_ahead | int }} h,
+        wind {{ avg_wind }}
+      entity_id: !input correction_helper

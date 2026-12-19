@@ -1,0 +1,15 @@
+{
+  "domain": "netatmo_schedules",
+  "name": "Netatmo Schedules",
+  "codeowners": [
+    "@emanueletech"
+  ],
+  "dependencies": [
+    "netatmo"
+  ],
+  "documentation": "https://github.com/emanueletech/ha-netatmo-schedules",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/emanueletech/ha-netatmo-schedules/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

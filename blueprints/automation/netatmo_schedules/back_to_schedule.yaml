@@ -1,0 +1,109 @@
+blueprint:
+  name: Netatmo – Back to schedule when someone is on the way home
+  description: >-
+    If the Netatmo home is in **Away** mode, switches it back to the weekly
+    schedule as soon as one of these happens:
+
+    - a person enters a "near home" zone (e.g. 10 km radius, about 20 minutes
+      before arrival),
+
+    - an optional ETA sensor (car navigation, Waze, Google travel time) says
+      home is N minutes away or less,
+
+    - someone is already home.
+
+
+    Frost guard is never touched. Works with the official Netatmo integration
+    only.
+  domain: automation
+  source_url: https://github.com/emanueletech/ha-netatmo-schedules/blob/main/blueprints/automation/netatmo_schedules/back_to_schedule.yaml
+  input:
+    climate_entity:
+      name: Netatmo climate entity
+      selector:
+        entity:
+          domain: climate
+          integration: netatmo
+    people:
+      name: People / trackers
+      description: Persons or device trackers whose arrival should warm the house up.
+      selector:
+        entity:
+          domain: [person, device_tracker]
+          multiple: true
+    near_zone:
+      name: Near-home zone
+      description: Create a zone around home with a radius that matches your pre-heat time (e.g. 10 km).
+      selector:
+        entity:
+          domain: zone
+    occupancy_entity:
+      name: Occupancy entity
+      description: Same entity used by the Away blueprint (zone.home, group, binary_sensor...).
+      default: zone.home
+      selector:
+        entity:
+          domain: [zone, person, group, device_tracker, binary_sensor]
+    eta_sensor:
+      name: ETA sensor (optional)
+      description: Numeric sensor with minutes to arrival at home (e.g. car navigation or travel time).
+      default: ""
+      selector:
+        entity:
+          domain: sensor
+    eta_destination_sensor:
+      name: ETA destination sensor (optional)
+      description: >-
+        If your ETA sensor is for any destination (e.g. car navigation),
+        a sensor with the destination name. Leave empty if the ETA is always to home.
+      default: ""
+      selector:
+        entity:
+          domain: sensor
+    eta_destination_name:
+      name: Home destination name
+      default: Home
+      selector:
+        text:
+    eta_minutes:
+      name: Switch back when ETA is at most
+      default: 30
+      selector:
+        number: {min: 5, max: 120, step: 5, unit_of_measurement: min}
+
+mode: single
+
+trigger_variables:
+  occupancy_entity: !input occupancy_entity
+  eta_sensor: !input eta_sensor
+  eta_destination_sensor: !input eta_destination_sensor
+  eta_destination_name: !input eta_destination_name
+  eta_minutes: !input eta_minutes
+
+triggers:
+  - trigger: zone
+    entity_id: !input people
+    zone: !input near_zone
+    event: enter
+  - trigger: template
+    value_template: >-
+      {{ eta_sensor not in ['', none]
+         and (eta_destination_sensor in ['', none] or states(eta_destination_sensor) == eta_destination_name)
+         and states(eta_sensor) | float(999) <= eta_minutes }}
+  - trigger: template
+    value_template: >-
+      {{ states(occupancy_entity) not in ['0', 'off', 'not_home', 'away', 'unknown', 'unavailable'] }}
+
+variables:
+  climate_entity: !input climate_entity
+
+conditions:
+  - condition: template
+    value_template: "{{ is_state_attr(climate_entity, 'preset_mode', 'away') }}"
+
+actions:
+  - action: climate.set_preset_mode
+    target:
+      entity_id: !input climate_entity
+    data:
+      preset_mode: schedule

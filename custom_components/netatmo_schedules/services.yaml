@@ -1,0 +1,31 @@
+refresh:
+save:
+  fields:
+    schedule_id:
+      required: true
+      example: "5f1e2d3c4b5a69788f6e5d4c"
+      selector:
+        text:
+    timetable:
+      required: true
+      example: '[{"m_offset": 0, "zone_id": 1}, {"m_offset": 330, "zone_id": 0}]'
+      selector:
+        object:
+    zones:
+      required: true
+      selector:
+        object:
+    hg_temp:
+      selector:
+        number:
+          min: 5
+          max: 15
+          step: 0.5
+          unit_of_measurement: "°C"
+    away_temp:
+      selector:
+        number:
+          min: 5
+          max: 25
+          step: 0.5
+          unit_of_measurement: "°C"
